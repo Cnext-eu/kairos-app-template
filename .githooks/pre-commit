@@ -50,3 +50,5 @@ if [ -n "$FAILED_FILES" ]; then
 fi
 
 echo "Prettier formatting complete."
+
+
