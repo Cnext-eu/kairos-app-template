@@ -37,18 +37,8 @@ if (Test-Path $currentScriptPath) {
     $currentScriptHash = (Get-FileHash $currentScriptPath -Algorithm MD5).Hash
 }
 
-# Temporary directory (fallback to ~/tmp if TEMP env var is not set, e.g. on Linux)
-$tempBase = if ($env:TEMP) { $env:TEMP }
-            elseif ($env:TMPDIR) { $env:TMPDIR }
-            elseif ($env:TMP) { $env:TMP }
-            elseif (Test-Path "/tmp") { "/tmp" }
-            else { Join-Path $HOME "tmp" }
-
-if (-not (Test-Path $tempBase)) {
-    New-Item -ItemType Directory -Path $tempBase -Force | Out-Null
-}
-
-$tempDir = Join-Path $tempBase "smartcoding-temp-$(Get-Date -Format 'yyyyMMddHHmmss')"
+# Temporary directory
+$tempDir = Join-Path $env:TEMP "smartcoding-temp-$(Get-Date -Format 'yyyyMMddHHmmss')"
 
 try {
     # Check for latest release if no branch specified
